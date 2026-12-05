@@ -1,4 +1,30 @@
+# 엔터문화연구소 (Neo Vibe Lab) · www.neovibelab.com
+#
+# 이 파일이 호스트 전체를 맡는다. 파일 없는 경로는 바이브 레이더 앱(Flask)으로 넘어가지만
+# robots.txt 자체는 파일이라 이 저장소(nvl-landing)에서 나간다.
+#
+# 2026-12-06 정비 - 두 가지를 같이 노린다.
+#   ⓐ AI 답변 엔진에는 열어 둔다 - 소개 · 프레임워크 · 리포트 · 전략은 읽히는 것이 이득이다.
+#   ⓑ 데이터 표면은 닫는다 - 흐름 묶음과 그 상세는 우리가 매일 만드는 자산이라
+#      색인에 흘리지 않는다. 손님에게 보여 주는 맛보기는 첫 화면이 들고, 전량은 구독자 문 안이다.
+#   학습 금지(ai-train=no)는 Cloudflare 관리 robots.txt가 학습 봇별로 따로 붙인다.
+#   여기 Content-Signal 한 줄은 그 뜻을 우리 파일에도 남겨 두는 자리다.
+
 User-agent: *
+Content-Signal: search=yes, ai-train=no
 Allow: /
+
+# 데이터 표면 - 구독자 문 안이거나, 색인에 둘 것이 아니다
+Disallow: /api/
+Disallow: /all
+Disallow: /f/
+Disallow: /radar
+Disallow: /flows
+Disallow: /login
+Disallow: /welcome
+
+# 모양을 만드는 파일은 막지 않는다 - 막으면 크롤러가 빈 화면으로 읽는다
+Allow: /site.css
+Allow: /site.js
 
 Sitemap: https://www.neovibelab.com/sitemap.xml
