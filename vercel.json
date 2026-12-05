@@ -2,7 +2,25 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/intern", "destination": "/lab/ai-intern", "permanent": true },
-    { "source": "/ai-intern", "destination": "/lab/ai-intern", "permanent": true }
+    {
+      "source": "/intern",
+      "destination": "/lab/ai-intern",
+      "permanent": true
+    },
+    {
+      "source": "/ai-intern",
+      "destination": "/lab/ai-intern",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://dev-nvl-vibe-radar.vercel.app/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://dev-nvl-vibe-radar.vercel.app/:path*"
+    }
   ]
 }
