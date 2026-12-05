@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/images/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#ffffff">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H72LNH62LJ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H72LNH62LJ');</script>
@@ -25,12 +25,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.neovibelab.com/en">
 <link rel="canonical" href="https://www.neovibelab.com/en">
-<link rel="alternate" hreflang="ko" href="https://www.neovibelab.com/">
+<link rel="alternate" hreflang="ko" href="https://www.neovibelab.com/about">
 <link rel="alternate" hreflang="en" href="https://www.neovibelab.com/en">
-<link rel="alternate" hreflang="x-default" href="https://www.neovibelab.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="x-default" href="https://www.neovibelab.com/about">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,626 +43,164 @@
   ]
 }
 </script>
+<!-- 영문 연구소 소개 (2026-12-06) - 옛 어두운 영문 랜딩을 연구소 소개(about.html)와 같은 칸 모양으로 옮겼다.
+     머리 · 바닥 · 글꼴 · 색은 /site.css와 /site.js가 들고, 아래 <style>은 이 쪽에만 있는 것(대표 사진 · 인용 링크 · 접수 완료 상자)만 든다. -->
+<link rel="stylesheet" href="/site.css">
 <style>
-/* ── Tokens (brand-tokens.md 정본) ── */
-:root{
-  --lime:#D6FF92;
-  --lime-dim:rgba(214,255,146,0.10);
-  --lime-mid:rgba(214,255,146,0.06);
-  --black:#0A0A0A;
-  --dark:#111;
-  --gray:#888;
-  --gray-dark:#333;
-  --gray-line:rgba(255,255,255,0.06);
-  --white:#F0F0EA;
-}
-
-/* ── Reset ── */
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Outfit','Noto Sans KR',sans-serif;background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--lime);color:var(--black)}
-img{display:block;max-width:100%}
-.mono{font-family:'DM Mono','Noto Sans KR',monospace}
-.kr{font-family:'Noto Sans KR',sans-serif}
-.serif{font-family:'Noto Serif KR','Batang',serif}
-.label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lime)}
-.container{max-width:1200px;margin:0 auto;padding:0 40px}
-.fade{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-.fade.visible{opacity:1;transform:translateY(0)}
-
-/* ── Nav ── */
-nav{position:fixed;top:0;width:100%;z-index:100;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,10,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--gray-line)}
-.nav-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);text-decoration:none}
-.nav-logo img{width:28px;height:28px}
-.nav-links{display:flex;gap:28px;list-style:none;align-items:center;margin:0;padding:0}
-.nav-links a{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;letter-spacing:.04em;color:var(--gray);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--lime)}
-.nav-links a.active{color:var(--white)}
-.nav-links li.lang-li{display:flex}
-.lang-toggle{display:flex;border:1px solid var(--gray-dark);border-radius:2px;overflow:hidden;margin-left:6px}
-.lang-toggle a,.lang-toggle button{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.08em;padding:5px 10px;background:transparent;color:var(--gray);border:none;cursor:pointer;text-decoration:none;transition:all .2s;line-height:1.4}
-.lang-toggle a.on,.lang-toggle button.on{background:var(--lime);color:var(--black)}
-.lang-toggle a:hover:not(.on),.lang-toggle button:hover:not(.on){color:var(--lime)}
-@media(max-width:900px){nav{padding:16px 24px}.nav-links{gap:16px}.nav-links li:not(.lang-li){display:none}}
-/* ── Buttons ── */
-.btn{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:13px 28px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s}
-.btn-lime{background:var(--lime);color:var(--black)}
-.btn-lime:hover{background:var(--white)}
-.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--gray-dark)}
-.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
-.btn-black{background:var(--black);color:var(--white)}
-.btn-black:hover{background:var(--dark)}
-
-/* ── Hero ── */
-.hero{padding-top:80px;display:flex;flex-direction:column}
-.hero-banner{width:100%;aspect-ratio:16/9;max-height:520px;overflow:hidden;background:var(--dark)}
-.hero-banner img{width:100%;height:100%;object-fit:cover}
-.hero-body{padding:60px 40px 80px;max-width:1200px;margin:0 auto;width:100%}
-.hero-tagline{font-size:clamp(32px,5vw,64px);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:20px}
-.hero-tagline .lime{color:var(--lime)}
-.hero-sub{font-size:16px;color:var(--gray);line-height:1.8;max-width:600px;margin-bottom:40px}
-.hero-sub .kr{font-weight:500;color:var(--white);font-size:15px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-
-/* ── Divider ── */
-.divider{height:1px;background:var(--gray-line)}
-section{padding:100px 0}
-.section-head{margin-bottom:56px}
-.section-title{font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.02em;margin-top:12px}
-
-/* ── Featured Report ── */
-.report-featured{padding:100px 0;background:var(--dark);border-top:1px solid var(--gray-line);border-bottom:1px solid var(--gray-line)}
-.report-card{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.report-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{text-align:center;padding:24px 16px;border:1px solid var(--gray-line);background:var(--black)}
-.stat-num{font-family:'DM Mono',monospace;font-size:44px;font-weight:500;color:var(--lime);display:block;line-height:1}
-.stat-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:.06em;color:var(--gray);display:block;margin-top:8px}
-/* 리포트 본문 FIGURE 인용 카드 (report/small-label-miracle 도식과 동일 스타일) */
-.report-figure{--ink:#16160F;--lime-ink:#566B17;display:block;background:#FBFAF4;border:1px solid #E4E0CF;border-top:3px solid var(--lime);border-radius:5px;padding:18px;transition:box-shadow .25s}
-.report-figure:hover{box-shadow:0 0 0 1px var(--lime)}
-.report-figure svg{width:100%;height:auto;display:block}
-.report-figure{text-decoration:none;color:#16160F}
-.report-figure .fig-m{display:none}
-.report-figure svg text{font-family:'Noto Sans KR',sans-serif}
-.report-figure .fig-title{font-size:14px;font-weight:800;fill:var(--lime-ink)}
-.report-figure .axc{font-size:12px;font-weight:700;fill:var(--ink)}
-.report-figure .axs{font-size:10px;fill:#6c6857;font-weight:600}
-.report-figure .qh{font-size:14px;font-weight:800;fill:var(--ink)}
-.report-figure .qt{font-size:10px;fill:#6c6857;font-weight:600}
-.report-figure .qt-em{fill:var(--ink);font-weight:700}
-.report-figure .qm{font-size:10.5px;fill:#2a2a20;font-weight:600}
-.report-figure .qn{font-size:9px;fill:#7c7868}
-.report-figure .note{font-size:10px;fill:#7c7868}
-.report-info .report-date{font-family:'DM Mono',monospace;font-size:12px;color:var(--gray);letter-spacing:.06em;margin-bottom:16px}
-.report-info .report-title{font-family:'Outfit','Noto Sans KR',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
-.report-info .report-subtitle{font-size:16px;color:var(--gray);margin-bottom:20px;line-height:1.6}
-.report-info .report-desc{font-size:14px;color:var(--gray);line-height:1.8;margin-bottom:28px}
-.report-cta{display:flex;gap:14px;flex-wrap:wrap}
-
-/* ── Credentials ── */
-.cred-row{display:grid;grid-template-columns:1fr 1fr;gap:80px}
-.cred-col h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px;color:var(--white)}
-.cred-stat{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--gray);margin:-12px 0 20px;letter-spacing:.03em}
-.cred-stat strong{color:var(--lime);font-weight:500}
-.logo-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.logo-pill{font-family:'DM Mono',monospace;font-size:12px;color:var(--gray);padding:8px 16px;border:1px solid var(--gray-dark);border-radius:2px;white-space:nowrap;transition:border-color .2s}
-.logo-pill:hover{border-color:var(--lime)}
-.press-list{list-style:none}
-.press-list li{font-size:14px;color:var(--gray);padding:10px 0;border-bottom:1px solid var(--gray-line)}
-.press-list li strong{color:var(--white);font-weight:600}
-.press-list a{color:var(--gray);text-decoration:none;border-bottom:1px dotted var(--gray-dark);transition:color .2s,border-color .2s}
-.press-list a:hover{color:var(--lime);border-color:var(--lime)}
-.press-list a::after{content:" ↗";font-size:11px}
-
-/* ── About ── */
-.about-layout{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:start}
-.profile-photo{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(.15);background:var(--dark)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.about-text{font-size:15px;color:var(--gray);line-height:1.9}
-.about-text p+p{margin-top:18px}
-.about-text strong{color:var(--white);font-weight:600}
-.about-kr{margin-top:32px;padding-top:24px;border-top:1px solid var(--gray-line);font-size:14px;color:var(--gray);line-height:1.9}
-
-/* ── Domains ── */
-.domains-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gray-dark);border:1px solid var(--gray-dark)}
-.domain-card{background:var(--black);padding:44px 28px;transition:background .3s}
-.domain-card:hover{background:var(--dark)}
-.domain-card h3{font-size:20px;font-weight:700;margin-bottom:6px}
-.domain-card .sub{font-size:12px;color:var(--lime);margin-bottom:18px}
-.domain-card p{font-size:13px;color:var(--gray);line-height:1.75}
-
-/* ── Services ── */
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.service-item{border-top:2px solid var(--gray-dark);padding-top:24px;transition:border-color .3s}
-.service-item:hover{border-color:var(--lime)}
-.service-item h3{font-size:17px;font-weight:700;margin-bottom:4px}
-.service-item .sub{font-size:12px;color:var(--lime);margin-bottom:12px}
-.service-item p{font-size:13px;color:var(--gray);line-height:1.75}
-
-/* ── Newsletter ── */
-.nl-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.nl-info h3{font-size:22px;font-weight:700;margin-bottom:8px}
-.nl-info .sub{font-size:13px;color:var(--lime);margin-bottom:16px}
-.nl-info p{font-size:14px;color:var(--gray);line-height:1.8}
-.nl-info .nl-logos{display:flex;gap:16px;align-items:center;margin-bottom:24px}
-.nl-info .nl-logos img{width:48px;height:48px;border-radius:4px;background:var(--dark)}
-.nl-form{background:var(--dark);border:1px solid var(--gray-dark);padding:32px;min-height:340px;display:flex;flex-direction:column}
-.nl-form iframe{flex:1;width:100%;min-height:280px;border:none}
-.nl-form-note{font-family:'DM Mono',monospace;font-size:11px;color:var(--gray);margin-top:12px;text-align:center}
-.nl-recent{margin-top:64px}
-.nl-recent-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
-.nl-archive-link{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--gray);text-decoration:none;transition:color .2s}
-.nl-archive-link:hover{color:var(--lime)}
-.nl-recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.letter-card{display:block;background:var(--dark);border:1px solid var(--gray-line);padding:28px;text-decoration:none;transition:border-color .25s}
-.letter-card:hover{border-color:var(--lime)}
-.letter-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-family:'DM Mono',monospace}
-.letter-date{font-size:11px;color:var(--gray);letter-spacing:.06em}
-.letter-badge{font-size:10px;letter-spacing:.1em;padding:3px 8px;border:1px solid var(--gray-dark);color:var(--gray)}
-.letter-badge.free{color:var(--lime);border-color:rgba(214,255,146,0.35)}
-.letter-badge.paid{color:var(--white);border-color:var(--gray)}
-.letter-title{font-size:17px;font-weight:700;color:var(--white);line-height:1.45;margin-bottom:8px}
-.letter-sub{font-size:13px;color:var(--gray);line-height:1.6}
-
-/* ── Summit CTA ── */
-.summit-cta{background:var(--lime);color:var(--black);padding:80px 0}
-.summit-cta .label{color:rgba(0,0,0,0.35)}
-.summit-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}
-.summit-cta h2{font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.02em;margin-top:8px}
-.summit-cta p{font-size:15px;color:rgba(0,0,0,0.55);margin-top:8px}
-
-/* ── Contact ── */
-.contact-section{background:var(--dark);padding:80px 0;border-top:1px solid var(--gray-line)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.contact-title{font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.02em;margin-top:12px}
-.contact-text{font-size:15px;color:var(--gray);line-height:1.8;margin-top:16px}
-.contact-links{margin-top:32px;display:flex;flex-direction:column;gap:12px}
-.contact-link{font-family:'DM Mono',monospace;font-size:14px;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px;transition:opacity .2s}
-.contact-link:hover{opacity:.6}
-.contact-link span{font-size:12px;color:var(--gray);text-transform:uppercase;min-width:70px}
-.contact-right{display:flex;flex-direction:column;justify-content:center}
-.contact-right .kr{font-size:14px;color:var(--gray);line-height:1.9}
-.b2b-form{display:flex;flex-direction:column;gap:18px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.form-field{display:flex;flex-direction:column;gap:8px}
-.form-label{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
-.form-input{font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--white);background:var(--black);border:1px solid var(--gray-dark);padding:12px 14px;border-radius:0;width:100%;transition:border-color .2s}
-.form-input:focus{outline:none;border-color:var(--lime)}
-select.form-input{cursor:pointer}
-select.form-input:invalid{color:var(--gray)}
-textarea.form-input{resize:vertical;min-height:120px}
-.form-note{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;color:var(--gray)}
-.form-success{border:1px solid rgba(214,255,146,0.35);background:var(--lime-dim);padding:32px;font-size:15px;line-height:1.8;color:var(--white)}
-.form-error{font-size:13px;color:#E08585;line-height:1.7;margin-top:4px}
-
-/* ── Footer ── */
-footer{padding:32px 0;text-align:center;font-family:'DM Mono',monospace;font-size:11px;color:var(--gray);letter-spacing:.05em}
-
-/* ── Responsive ── */
-@media(max-width:900px){
-  .container{padding:0 24px}
-  .hero-body{padding:40px 24px 60px}
-  section,.report-featured{padding:72px 0}
-  .report-card{grid-template-columns:1fr;gap:40px}
-  .report-stats{grid-template-columns:repeat(4,1fr)}
-  .about-layout{grid-template-columns:1fr;gap:40px}
-  .profile-photo{max-width:280px}
-  .about-grid,.cred-row,.nl-layout,.contact-grid{grid-template-columns:1fr;gap:40px}
-  .nl-recent-grid{grid-template-columns:1fr}
-  .domains-grid{grid-template-columns:1fr 1fr}
-  .services-grid{grid-template-columns:1fr}
-  .summit-cta-inner{flex-direction:column;text-align:center}
-}
-@media(max-width:540px){
-  .domains-grid{grid-template-columns:1fr}
-  .report-stats{grid-template-columns:1fr 1fr}
-  .form-row{grid-template-columns:1fr}
-}
-</style>
-<style>
-/* ── v3 (2026-09-05 개편, 8절) ── */
-.hero-h1{font-size:clamp(32px,5vw,64px);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:22px;max-width:900px}
-.hero-h1 .lime{color:var(--lime)}
-.hero-def{font-family:'Noto Sans KR','Outfit',sans-serif;font-size:clamp(16px,2vw,21px);font-weight:700;color:var(--white);letter-spacing:-.01em;margin-bottom:18px;max-width:760px}
-.hero-sub{max-width:660px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gray-dark);border:1px solid var(--gray-dark);margin:0 auto;max-width:1200px}
-.stats>div{background:var(--black);padding:22px 20px}
-.stats .n{font-family:'DM Mono',monospace;font-size:26px;color:var(--lime);font-weight:500;line-height:1}
-.stats .l{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:.06em;color:var(--gray);margin-top:8px}
-.stats-wrap{padding:0 40px 8px}
-.foryou{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.fy{border-top:2px solid var(--gray-dark);padding-top:22px;display:flex;flex-direction:column;transition:border-color .3s}
-.fy:hover{border-color:var(--lime)}
-.fy .who{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-bottom:10px}
-.fy h3{font-size:19px;font-weight:800;margin-bottom:10px;line-height:1.35}
-.fy p{font-size:14px;color:var(--gray);line-height:1.8;flex:1}
-.fy p strong{color:var(--white);font-weight:600}
-.fy .go{margin-top:18px;font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--white);text-decoration:none;letter-spacing:.04em;transition:color .2s}
-.fy .go:hover{color:var(--lime)}
-.fy .soon{color:var(--gray-dark)}
-.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gray-dark);border:1px solid var(--gray-dark)}
-.vs>div{background:var(--black);padding:24px 22px}
-.vs .name{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;margin-bottom:8px;color:var(--white)}
-.vs .name.lime{color:var(--lime)}
-.vs p{font-size:13.5px;color:var(--gray);line-height:1.7}
-.method-text{font-size:15px;color:var(--gray);line-height:1.9}
-.method-text p+p{margin-top:16px}
-.method-text strong{color:var(--white);font-weight:600}
-.method-text a{color:var(--white);text-decoration:none;border-bottom:1px dotted var(--gray-dark)}
-.method-text a:hover{color:var(--lime);border-color:var(--lime)}
-.who-grid{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start}
-.who-text{font-size:15px;color:var(--gray);line-height:1.9}
-.who-text p+p{margin-top:16px}
-.who-text strong{color:var(--white);font-weight:600}
-.who-refs{margin-top:28px;padding-top:22px;border-top:1px solid var(--gray-line)}
-.who-refs h4{font-family:'DM Mono','Noto Sans KR',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
-.who-refs h4+p{font-size:13.5px;color:var(--gray);line-height:1.8;margin-bottom:18px}
-.who-refs p a{color:var(--gray);text-decoration:none;border-bottom:1px dotted var(--gray-dark)}
-.who-refs p a:hover{color:var(--lime);border-color:var(--lime)}
-.who-refs p strong{color:var(--white);font-weight:600}
-.intern-card{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;border:1px solid rgba(214,255,146,0.35);background:var(--lime-mid);padding:40px}
-.intern-card h3{font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:10px 0 12px}
-.intern-card p{font-size:14.5px;color:var(--gray);line-height:1.8}
-.intern-card p strong{color:var(--white);font-weight:600}
-.intern-card .right{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.intern-card .stat{font-family:'DM Mono','Noto Sans KR',monospace;font-size:12px;color:var(--gray);line-height:1.8}
-.intern-card .stat b{color:var(--lime);font-weight:500}
-.sponsor-line{margin-top:40px;padding-top:28px;border-top:1px solid var(--gray-line);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.sponsor-line p{font-size:14px;color:var(--gray);line-height:1.7;max-width:720px}
-.sponsor-line p strong{color:var(--white);font-weight:600}
-footer .foot-links{margin-top:10px}
-footer .foot-links a{color:var(--gray);text-decoration:none;margin:0 8px}
-footer .foot-links a:hover{color:var(--lime)}
-@media(max-width:900px){
-  .stats{grid-template-columns:1fr 1fr}
-  .foryou,.method-grid,.who-grid{grid-template-columns:1fr}
-  .method-grid{gap:36px}
-  .who-grid img{max-width:220px}
-  .intern-card{grid-template-columns:1fr;padding:28px}
-}
-@media(max-width:540px){.vs{grid-template-columns:1fr}}
-
-/* ── 모바일 가독성·터치 영역 (2026-09-28 UX 기준선, 대표 지시) ──
-   브랜드 정본의 글자 크기는 데스크톱 기준이다 - 모바일은 따로 잡는다(대표: 「모바일 기준은 아니므로 무시해도 돼」).
-   글자는 12px 아래로 두지 않고, 누르는 자리는 높이 44px(애플 권장)을 맞춘다. */
-@media(max-width:540px){
-  .label,.stat-label,.stats .l,.fy .who,.who-refs h4,.form-label,.form-note,.nl-form-note,.letter-date,footer{font-size:12.5px}
-  .letter-badge{font-size:12px}
-  .nav-logo{min-height:44px}
-  .fy .go,.nl-archive-link{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px}
-  .fy .go{margin-top:6px}
-  .contact-link{min-height:44px}
-  .contact-link span{font-size:12.5px}
-  .lang-toggle a,.lang-toggle button{font-size:12.5px;min-width:44px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
-  .foot-links a{display:inline-block;padding:12px 4px}
-  /* FIGURE 03 - 720px 도표가 327px로 줄면 도표 안 글자가 9~10px이 된다. 같은 내용을 글로 다시 짠다 */
-  .report-figure{padding:14px}
-  .report-figure svg{display:none}
-  .report-figure .fig-m{display:block;color:#16160F;font-family:'Noto Sans KR',sans-serif;word-break:keep-all}
-  .fig-m .fm-title{font-size:14px;font-weight:800;color:#566B17;margin-bottom:6px;line-height:1.5}
-  .fig-m .fm-axis{font-size:12.5px;font-weight:700;margin-bottom:8px}
-  .fig-m .fm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .fig-m .fm-col{font-size:12px;font-weight:600;color:#6c6857;line-height:1.4}
-  .fig-m .fm-q{background:#fafafa;border:1px solid #ddd;padding:10px 9px;display:flex;flex-direction:column;gap:3px;line-height:1.45}
-  .fig-m .fm-q.fm-lime{background:#D6FF92;border-color:#D6FF92}
-  .fig-m .fm-tag{font-size:12px;color:#6c6857;font-weight:600}
-  .fig-m .fm-q b{font-size:14px;font-weight:800}
-  .fig-m .fm-qt,.fig-m .fm-qt-em{font-size:12.5px;color:#4a473a;font-weight:600}
-  .fig-m .fm-qm{font-size:13px;color:#2a2a20;font-weight:600}
-  .fig-m .fm-qn{font-size:12px;color:#5f5b4c}
-  .fig-m .fm-note{font-size:12px;color:#5f5b4c;margin-top:10px;line-height:1.6}
-}
-
-/* ── 모바일 하단 고정 구독 버튼 (2026-09-28, 대표 지시 - 모바일 메뉴 대신) ──
-   첫 화면 버튼이 보이는 동안은 숨고, 뉴스레터·문의 폼이 화면에 있으면 폼을 가리지 않게 숨는다. */
-.m-sub{display:none}
-@media(max-width:540px){
-  .m-sub{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;min-height:50px;align-items:center;justify-content:center;background:var(--lime);color:var(--black);font-weight:800;font-size:15px;letter-spacing:.01em;text-decoration:none;border-radius:2px;box-shadow:0 8px 28px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .25s ease;pointer-events:none}
-  .m-sub.show{transform:none;pointer-events:auto}
-  footer{padding-bottom:88px}
+.person-top { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: start; }
+.person-top img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--bg); }
+.person-top .bio { display: flex; flex-direction: column; gap: 10px; }
+.person dd a { color: var(--brand-ink); text-decoration: none; border-bottom: 1px dotted var(--brand-ink); }
+.person dd a::after { content: " \2197"; font-size: 11px; }
+.person dd strong { color: var(--text); font-weight: 700; }
+.report .acts, .nl .acts { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+.report .sub { font-weight: 600; color: var(--text); }
+.nl .meta { font-size: 13px; font-weight: 700; color: var(--brand-ink); flex: none; }
+.nl .note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); flex-basis: 100%; }
+.nl-side { display: flex; flex-direction: column; gap: 4px; flex: none; }
+.bf-wrap { display: flex; flex-direction: column; }
+.bf-done p { color: var(--text); }
+.bf-done[hidden], form.bf[hidden], .bf-msg[hidden] { display: none; }
+.bf-msg a { color: inherit; }
+@media (max-width: 640px) {
+  .person-top { grid-template-columns: 1fr; }
+  .person-top img { max-width: 140px; }
 }
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="nav-logo"><img src="images/nvl-logo.png" alt="NVL">Neo Vibe Lab</a>
-  <ul class="nav-links">
-    <li><a href="/en#method">Method</a></li>
-    <li><a href="/en#report">Report</a></li>
-    <li><a href="/library-en">Library</a></li>
-    <li class="lab-li"><!-- 2026-10-07 AI 인턴 종료로 다시 잠갔다. 새 실험이 서면 hidden 제거 --><a hidden href="/lab?lang=en">Lab</a></li>
-    <li><a href="/en#services">Work with us</a></li>
-    <li><a href="/en#newsletter">Newsletter</a></li>
-    <li><a href="/en#contact">Contact</a></li>
-    <li class="lang-li"><span class="lang-toggle" role="group" aria-label="Language"><a href="/" class="" hreflang="ko">KO</a><a href="/en" class="on" hreflang="en">EN</a></span></li>
-  </ul>
-</nav>
-
-<!-- ════ 1. Hero ════ -->
-<section class="hero">
-  <div class="hero-banner"><img src="images/banner.png" alt="Neo Vibe Lab Seoul"></div>
-  <div class="hero-body">
-    <p class="label" style="margin-bottom:20px">Neo Vibe Lab · Seoul</p>
-    <h1 class="hero-h1">Anyone can find the signal.<br>We read the <span class="lime">vibe</span>.</h1>
-    <p class="hero-def">We study the future of creativity.</p>
-    <p class="hero-sub">
-      <span class="kr" style="color:var(--white);font-weight:500">We place the creative industries above entertainment, and treat music as the core element inside them. Music works as a connector wherever it attaches, in games, film, fashion, space and AI.</span><br>
-      We read it where cultural criticism meets industry analysis, and set out a vision from there. Weekly in the newsletter, quarterly in reports, and in advisory and talks where needed.
-    </p>
-    <div class="hero-cta">
-      <a href="#newsletter" class="btn btn-lime">Newsletter</a>
-      <a href="#report" class="btn btn-ghost">Read the report</a>
-      <a href="#contact" class="btn btn-ghost">Work with us</a>
+<div id="site-header"></div>
+<main class="wrap">
+  <section class="page-hero">
+    <p class="eyebrow">Neo Vibe Lab · Seoul</p>
+    <h1>Anyone can find the signal.<br>We read the <b>vibe</b>.</h1>
+    <p class="lede"><strong>We study the future of creativity.</strong> We place the creative industries above entertainment, and treat music as the core element inside them. Music works as a connector wherever it attaches, in games, film, fashion, space and AI. We read it where cultural criticism meets industry analysis, and set out a vision from there. Weekly in the newsletter, quarterly in reports, and in advisory and talks where needed.</p>
+    <div class="acts">
+      <a class="btn dark" href="#newsletter">Newsletter</a>
+      <a class="btn" href="#report">Read the report</a>
+      <a class="btn brand" href="#contact">Work with us</a>
     </div>
-  </div>
-  <div class="stats-wrap">
     <div class="stats">
-      <div><div class="n">700+</div><div class="l">newsletter issues</div></div>
-      <div><div class="n">7,000+</div><div class="l">subscribers</div></div>
-      <div><div class="n">678</div><div class="l">company · institution domains</div></div>
-      <div><div class="n">28+</div><div class="l">industry interviews</div></div>
+      <div class="stat"><b>700+</b><small>newsletter issues</small></div>
+      <div class="stat"><b>7,000+</b><small>subscribers</small></div>
+      <div class="stat"><b>678</b><small>company · institution domains</small></div>
+      <div class="stat"><b>28+</b><small>industry interviews</small></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ════ 2. 입구 셋 ════ -->
-<section id="for-you">
-  <div class="container">
-    <div class="section-head fade">
-      <p class="label">Doors</p>
-      <h2 class="section-title">Whoever you are, there is a door</h2>
+  <section class="sec" id="for-you">
+    <div class="sec-h"><p class="k">Doors</p><h2>Whoever you are, there is a door</h2></div>
+    <div class="grid3">
+      <div class="box"><p class="who">If you work in entertainment or content</p><h3>One to three pieces a week on how the industry is built</h3><p>How fandom, IP, capital, tech and policy are reshaping the entertainment value chain, with music at the center. And how what happened first in another region repeats here. In Korean, one to three pieces a week, free to start; an English edition on LinkedIn.</p><a class="go" href="#newsletter">Newsletter →</a></div>
+      <div class="box"><p class="who">If you do strategy, planning or business in the creative industries</p><h3>Tools for reading how the industry is built</h3><p>Fandom operations, IP expansion, copyright as an asset, offline and retail, the economics of ticket pricing. Seventeen analysis frames and reports that take the structures music shows most clearly and spell out <strong>where else they hold</strong>. Workshops and advisory start from there.</p><a class="go" href="/library-en">Library →</a></div>
+      <div class="box"><p class="who">If you are bringing AI into your organization</p><h3>We actually run AI here</h3><p>Our research, review and publishing run <strong>with AI</strong>. We advise on bringing that working structure into your organization.</p><a class="go" href="#contact">Get in touch →</a></div>
     </div>
-    <div class="foryou fade">
-      <div class="fy">
-        <p class="who">If you work in entertainment or content</p>
-        <h3>One to three pieces a week on how the industry is built</h3>
-        <p>How fandom, IP, capital, tech and policy are reshaping the entertainment value chain, with music at the center. And how what happened first in another region repeats here. In Korean, one to three pieces a week, free to start; an English edition on LinkedIn.</p>
-        <a href="#newsletter" class="go">Newsletter →</a>
-      </div>
-      <div class="fy">
-        <p class="who">If you do strategy, planning or business in the creative industries</p>
-        <h3>Tools for reading how the industry is built</h3>
-        <p>Fandom operations, IP expansion, copyright as an asset, offline and retail, the economics of ticket pricing. Seventeen analysis frames and reports that take the structures music shows most clearly and spell out <strong>where else they hold</strong>. Workshops and advisory start from there.</p>
-        <a href="/library-en" class="go">Library →</a>
-      </div>
-      <div class="fy">
-        <p class="who">If you are bringing AI into your organization</p>
-        <h3>We actually run AI here</h3>
-        <p>Our research, review and publishing run <strong>with AI</strong>. We advise on bringing that working structure into your organization.</p>
-        <a href="/en#contact" class="go">Get in touch →</a>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"></div>
+  <section class="sec" id="method">
+    <div class="sec-h"><p class="k">Method</p><h2>Start in music, follow the vibe anywhere</h2></div>
+    <div class="prose">
+      <p>We place the creative industries above entertainment, not instead of it. Music turns up as a medium wherever it attaches, in games, film, fashion, food, space, publishing and AI, so we watch where music and the creative industries touch. One test decides what we cover: can it give insight to someone working in music? Music does not have to be in it directly.</p>
+      <p>A vibe can start anywhere. A hairline crack in a cult scene, a subculture's code, the cultural grain of a single city in an emerging market. AI is strong on formalized signals like charts and virality, but <strong>the place where a cultural vibe begins</strong> still has to be read with human sense and accumulated context. That is why we watch five regions every day, Korea, global, China, Japan and Southeast Asia, and go deep by region.</p>
+      <p>Cultural criticism and industry analysis are not two things but two faces of one job. Analysis alone means the criticism is missing; criticism alone leaves nothing to translate. Interpretation rather than breaking news, a point of view rather than a list of events. The seventeen frames built up that way are in the <a href="/library-en">library</a>.</p>
+    </div>
+    <div class="pair">
+      <div class="box"><b>Signal</b><p>A current that already has a name. Anyone can find it, and once found it is late.</p></div>
+      <div class="box"><b>Vibe</b><p>What the industry hasn't absorbed yet but is showing signs, and is the kind of thing that repeats. It starts in one city's scene and spreads into an industry.</p></div>
+    </div>
+  </section>
 
-<!-- ════ 3. 읽는 법 ════ -->
-<section id="method">
-  <div class="container">
-    <div class="section-head fade">
-      <p class="label">Method</p>
-      <h2 class="section-title">Start in music, follow the vibe anywhere</h2>
-    </div>
-    <div class="method-grid fade">
-      <div class="method-text">
-        <p>We place the creative industries above entertainment, not instead of it. Music turns up as a medium wherever it attaches, in games, film, fashion, food, space, publishing and AI, so we watch where music and the creative industries touch. One test decides what we cover: can it give insight to someone working in music? Music does not have to be in it directly.</p>
-        <p>A vibe can start anywhere. A hairline crack in a cult scene, a subculture's code, the cultural grain of a single city in an emerging market. AI is strong on formalized signals like charts and virality, but <strong>the place where a cultural vibe begins</strong> still has to be read with human sense and accumulated context. That is why we watch five regions every day, Korea, global, China, Japan and Southeast Asia, and go deep by region.</p>
-        <p>Cultural criticism and industry analysis are not two things but two faces of one job. Analysis alone means the criticism is missing; criticism alone leaves nothing to translate. Interpretation rather than breaking news, a point of view rather than a list of events. The seventeen frames built up that way are in the <a href="/library-en">library</a> .</p>
-      </div>
-      <div>
-        <div class="vs">
-          <div><p class="name">Signal</p><p>A current that already has a name. Anyone can find it, and once found it is late.</p></div>
-          <div><p class="name lime">Vibe</p><p>What the industry hasn't absorbed yet but is showing signs, and is the kind of thing that repeats. It starts in one city's scene and spreads into an industry.</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ 4. 리포트 ════ -->
-<section class="report-featured" id="report">
-  <div class="container">
-    <div class="section-head fade">
-      <p class="label">Report</p>
-      <h2 class="section-title">Read it this way and this is what comes out</h2>
-    </div>
-    <div class="report-card fade">
-      <a class="report-figure" href="/report/small-label-miracle#sec-4" aria-label="리포트 본문에서 FIGURE 03 보기">
-        <svg viewBox="0 0 720 520" role="img" aria-label="FIGURE 03 · 4분면: 미디어 전략 × 음악 동력">
-          <text x="0" y="18" class="fig-title">FIGURE 03 · 4분면: 미디어 전략 × 음악 동력</text>
-          <text x="360" y="44" text-anchor="middle" class="axc">미디어 전략 →</text>
-          <text x="190" y="60" text-anchor="middle" class="axs">주류 채널 (음방·음원)</text>
-          <text x="540" y="60" text-anchor="middle" class="axs">신규 채널 (SNS·유튜브·숏폼·해외)</text>
-          <text x="22" y="300" text-anchor="middle" class="axc" transform="rotate(-90 22 300)">← 음악 동력</text>
-          <text x="46" y="160" text-anchor="middle" class="axs" transform="rotate(-90 46 160)">있음</text>
-          <text x="46" y="430" text-anchor="middle" class="axs" transform="rotate(-90 46 430)">없음</text>
-          <rect x="70" y="70" width="290" height="200" fill="#fafafa" stroke="#ddd"/>
-          <rect x="360" y="70" width="290" height="200" fill="#D6FF92"/>
-          <rect x="70" y="270" width="290" height="200" fill="#fafafa" stroke="#ddd"/>
-          <rect x="360" y="270" width="290" height="200" fill="#f7f7f7" stroke="#ddd"/>
-          <text x="86" y="96" class="qh">A · 정석의 기적</text><text x="86" y="114" class="qt">1기 집중 · 가장 안정적</text><text x="86" y="140" class="qm">비스트 · 인피니트 · 씨스타</text><text x="86" y="158" class="qm">에이핑크 · VIXX · 걸스데이</text><text x="86" y="176" class="qm">오마이걸 · 스테이씨</text><text x="376" y="96" class="qh">B · 선점의 기적</text><text x="376" y="114" class="qt qt-em">가장 파괴적: 산업을 재편</text><text x="376" y="140" class="qm">BTS · 마마무 · 에이티즈</text><text x="376" y="158" class="qm">키오프 · 드림캐쳐 · QWER</text><text x="376" y="184" class="qn">동력 × 신규채널이 상호 강화하는 성장 루프</text><text x="86" y="296" class="qh">C · 미완의 기적</text><text x="86" y="314" class="qt">거의 빈 칸</text><text x="86" y="340" class="qm">틴탑 · B1A4</text><text x="86" y="366" class="qn">음방 시대엔 동력 없이 반복 히트가 불가능</text><text x="376" y="296" class="qh">D · 시대의 기적</text><text x="376" y="314" class="qt">2~3기에만 존재 · 화려하나 짧음</text><text x="376" y="340" class="qm">크레용팝 · 모모랜드</text><text x="376" y="358" class="qm">브레이브걸스 · 라붐 · 피프티피프티</text><text x="376" y="384" class="qn">바이럴형 = 뉴미디어가 만든 현상</text>
-          <text x="0" y="498" class="note">전환 D→A EXID·여자친구 / D→B 리센느(진행 중) · 탈락 B.A.P·피프티피프티·AOA · 틈새공략형(블락비·영파씨·트리플에스)은 B·D 사이 독자 경로</text>
-        </svg><div class="fig-m"><p class="fm-title">FIGURE 03 · 4분면: 미디어 전략 × 음악 동력</p><p class="fm-axis">미디어 전략 →</p><div class="fm-grid"><p class="fm-col">주류 채널 (음방·음원)</p><p class="fm-col">신규 채널 (SNS·유튜브·숏폼·해외)</p><div class="fm-q"><span class="fm-tag">음악 동력 있음</span><b>A · 정석의 기적</b><span class="fm-qt">1기 집중 · 가장 안정적</span><span class="fm-qm">비스트 · 인피니트 · 씨스타</span><span class="fm-qm">에이핑크 · VIXX · 걸스데이</span><span class="fm-qm">오마이걸 · 스테이씨</span></div><div class="fm-q fm-lime"><span class="fm-tag">음악 동력 있음</span><b>B · 선점의 기적</b><span class="fm-qt">가장 파괴적: 산업을 재편</span><span class="fm-qm">BTS · 마마무 · 에이티즈</span><span class="fm-qm">키오프 · 드림캐쳐 · QWER</span><span class="fm-qn">동력 × 신규채널이 상호 강화하는 성장 루프</span></div><div class="fm-q"><span class="fm-tag">음악 동력 없음</span><b>C · 미완의 기적</b><span class="fm-qt">거의 빈 칸</span><span class="fm-qm">틴탑 · B1A4</span><span class="fm-qn">음방 시대엔 동력 없이 반복 히트가 불가능</span></div><div class="fm-q"><span class="fm-tag">음악 동력 없음</span><b>D · 시대의 기적</b><span class="fm-qt">2~3기에만 존재 · 화려하나 짧음</span><span class="fm-qm">크레용팝 · 모모랜드</span><span class="fm-qm">브레이브걸스 · 라붐 · 피프티피프티</span><span class="fm-qn">바이럴형 = 뉴미디어가 만든 현상</span></div></div><p class="fm-note">전환 D→A EXID·여자친구 / D→B 리센느(진행 중) · 탈락 B.A.P·피프티피프티·AOA · 틈새공략형(블락비·영파씨·트리플에스)은 B·D 사이 독자 경로</p></div>
-      </a>
-      <div class="report-info">
-        <p class="report-date">2026.06 · Neo Vibe Lab</p>
-        <h3 class="report-title">How small labels make miracles</h3>
-        <p class="report-subtitle">The 'Geoje Yaho' rule: how mid-size labels broke through, 2009 to 2026</p>
-        <p class="report-desc kr">Twenty-seven acts from BTS to RESCENE, analyzed on four axes: media environment, breakthrough type, early fan acquisition and staying power. Not luck, a repeating structure. How to break into a market without big capital is a question every industry has. Report in Korean.</p>
-        <div class="report-cta">
-          <a href="/report/small-label-miracle" class="btn btn-lime">Read  →</a>
-          <a href="/reports/small-label-miracle-2026.pdf" target="_blank" rel="noopener" class="btn btn-ghost">PDF</a>
-        </div>
+  <section class="sec" id="report">
+    <div class="sec-h"><p class="k">Report</p><h2>Read it this way and this is what comes out</h2></div>
+    <div class="box report">
+      <div><p class="when">2026.06 · Neo Vibe Lab</p><h3>How small labels make miracles</h3>
+        <p class="sub">The 'Geoje Yaho' rule: how mid-size labels broke through, 2009 to 2026</p>
+        <p>Twenty-seven acts from BTS to RESCENE, analyzed on four axes: media environment, breakthrough type, early fan acquisition and staying power. Not luck, a repeating structure. How to break into a market without big capital is a question every industry has. Report in Korean.</p></div>
+      <div class="acts">
+        <a class="btn dark" href="/report/small-label-miracle">Read →</a>
+        <a class="btn" href="/reports/small-label-miracle-2026.pdf" target="_blank" rel="noopener">PDF</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ════ 5. 차우진 · 레퍼런스 ════ -->
-<section id="about">
-  <div class="container">
-    <div class="section-head fade">
-      <p class="label">Founder</p>
-      <h2 class="section-title">Woojin Cha</h2>
-    </div>
-    <div class="who-grid fade">
-      <div><img src="images/woojin-600.jpg" width="600" height="600" loading="lazy" alt="Woojin Cha" class="profile-photo"></div>
-      <div>
-        <div class="who-text">
+  <section class="sec" id="about">
+    <div class="sec-h"><p class="k">Founder</p><h2>Woojin Cha</h2></div>
+    <div class="box person">
+      <div class="person-top">
+        <img src="/images/woojin-600.jpg" width="600" height="600" loading="lazy" alt="Woojin Cha">
+        <div class="bio">
           <p>Pop culture critic and industry analyst since 1999, founder of Neo Vibe Lab. Over 25 years across music, media, IP and technology, advising major companies in the Korean entertainment ecosystem on research and strategy. Advisor to the Ministry of Culture, Sports and Tourism (2025~).</p>
           <p>He works where critical perspective meets business strategy, analyzing how culture is produced, distributed, consumed and monetized in the age of platforms and fandom.</p>
         </div>
-        <div class="who-refs">
-          <h4>Subscribing companies · institutions</h4>
-          <p>HYBE · SM Entertainment · JYP Entertainment · YG Entertainment · CJ ENM · Weverse Company · Samsung Electronics · Naver · Kakao Entertainment · MBC · KBS · AMOREPACIFIC and more. 678 company and institution domains, 15.6% of all subscribers (June 2026)</p>
-          <h4>Cited by</h4>
-          <p><strong>The New York Times</strong> <a href="https://www.nytimes.com/2025/06/21/world/asia/south-korea-kpop-culture.html" target="_blank" rel="noopener">How South Korea became a cultural powerhouse (2025)</a> · <strong>Financial Times</strong> <a href="https://www.ft.com/content/304ff2ce-c285-4c23-b129-0d073730f0cb" target="_blank" rel="noopener">K-pop's multi-label system (2026)</a> · <strong>The Guardian</strong> <a href="https://www.theguardian.com/world/2026/may/25/galaxy-robot-park-in-seoul-south-korea-world-first" target="_blank" rel="noopener">K-pop and robot entertainment (2026)</a> · <strong>Bloomberg</strong> <a href="https://youtu.be/jKNCfhYjCHk" target="_blank" rel="noopener">Beyond BTS, Blackpink (video)</a> · <strong>Le Monde</strong> · <strong>Reuters</strong> · <strong>AP</strong> · <strong>Nikkei Asia</strong> · <strong>NHK</strong></p>
-          <h4>Books · productions</h4>
-          <p>Selling a Point of View (2025) · The Business of the Heart (2023) · The Music Industry Is Changing (2018) · creator and producer of the TVING documentary K-pop Generation · the SM Entertainment brand book</p>
-        </div>
+      </div>
+      <dl>
+        <dt>Subscribing companies · institutions</dt><dd>HYBE · SM Entertainment · JYP Entertainment · YG Entertainment · CJ ENM · Weverse Company · Samsung Electronics · Naver · Kakao Entertainment · MBC · KBS · AMOREPACIFIC and more. 678 company and institution domains, 15.6% of all subscribers (June 2026)</dd>
+        <dt>Cited by</dt><dd><strong>The New York Times</strong> <a href="https://www.nytimes.com/2025/06/21/world/asia/south-korea-kpop-culture.html" target="_blank" rel="noopener">How South Korea became a cultural powerhouse (2025)</a> · <strong>Financial Times</strong> <a href="https://www.ft.com/content/304ff2ce-c285-4c23-b129-0d073730f0cb" target="_blank" rel="noopener">K-pop's multi-label system (2026)</a> · <strong>The Guardian</strong> <a href="https://www.theguardian.com/world/2026/may/25/galaxy-robot-park-in-seoul-south-korea-world-first" target="_blank" rel="noopener">K-pop and robot entertainment (2026)</a> · <strong>Bloomberg</strong> <a href="https://youtu.be/jKNCfhYjCHk" target="_blank" rel="noopener">Beyond BTS, Blackpink (video)</a> · <strong>Le Monde</strong> · <strong>Reuters</strong> · <strong>AP</strong> · <strong>Nikkei Asia</strong> · <strong>NHK</strong></dd>
+        <dt>Books · productions</dt><dd>Selling a Point of View (2025) · The Business of the Heart (2023) · The Music Industry Is Changing (2018) · creator and producer of the TVING documentary K-pop Generation · the SM Entertainment brand book</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="sec-h"><p class="k">Work with us</p><h2>Three ways</h2></div>
+    <div class="grid3">
+      <div class="box"><h3>Research · Reports</h3><p>Deep-dive reports and custom research on industry trends, competitive landscapes and entry into emerging markets (China, Southeast Asia).</p></div>
+      <div class="box"><h3>Advisory · Workshops</h3><p>Advisory that builds the language a company uses to explain itself to the market, and workshops where teams outside entertainment take principles from entertainment cases. We show what we do and don't do on one page at the first meeting.</p></div>
+      <div class="box"><h3>Lectures · Content</h3><p>Talks for conferences, companies and schools on culture, fandom, the entertainment business and working with AI. Concept and editorial direction for documentaries and brand publications.</p></div>
+    </div>
+    <div class="box" id="sponsor" style="margin-top:14px"><b>Sponsorship</b><p>Interviews (Dialogue), report sponsorship, summit partnership. Combined reach across LinkedIn 7,000+, Instagram 4,000+, an open chat of 1,800+ and the newsletter, with an average open rate above 26%. Media kit on request.</p><a class="go" href="#contact">Sponsorship →</a></div>
+  </section>
+
+  <section class="sec" id="newsletter">
+    <div class="sec-h"><p class="k">Newsletter</p><h2>One to three pieces a week on the entertainment industry</h2></div>
+    <div class="box nl">
+      <div><h3>Neo Vibe Lab on LinkedIn</h3><p class="meta">3,000+ subscribers · weekly · free</p><p>Cases from Korean and global entertainment, closed with one line on where else the structure holds. Written by Woojin Cha. The Korean newsletter (700+ issues, free and paid) is the deep end; this is the English edition.</p>
+        <ul><li><b>FREE</b>weekly · LinkedIn newsletter</li><li><b>KO</b>full archive in Korean at maily.so</li></ul></div>
+      <div class="nl-side">
+        <div class="acts"><a class="btn dark" href="https://linkedin.com/in/woojin-cha" target="_blank" rel="noopener">Subscribe on LinkedIn ↗</a><a class="btn" href="https://maily.so/draft.briefing?utm_source=nvl-landing-en" target="_blank" rel="noopener">Korean archive ↗</a></div>
+        <p class="note">An English daily edition by AI Intern 01 is being prepared.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="divider"></div>
-
-<!-- ════ 6. 함께 일하기 ════ -->
-<section id="services">
-  <div class="container">
-    <div class="section-head fade">
-      <p class="label">Work with us</p>
-      <h2 class="section-title">Three ways</h2>
-    </div>
-    <div class="services-grid fade">
-      <div class="service-item"><h3>Research · Reports</h3><p class="sub">Research · Reports</p><p>Deep-dive reports and custom research on industry trends, competitive landscapes and entry into emerging markets (China, Southeast Asia).</p></div>
-      <div class="service-item"><h3>Advisory · Workshops</h3><p class="sub">Advisory · Workshops</p><p>Advisory that builds the language a company uses to explain itself to the market, and workshops where teams outside entertainment take principles from entertainment cases. We show what we do and don't do on one page at the first meeting.</p></div>
-      <div class="service-item"><h3>Lectures · Content</h3><p class="sub">Lectures · Content</p><p>Talks for conferences, companies and schools on culture, fandom, the entertainment business and working with AI. Concept and editorial direction for documentaries and brand publications.</p></div>
-    </div>
-    <div class="sponsor-line fade" id="sponsor">
-      <p><strong>Sponsorship.</strong> Interviews (Dialogue), report sponsorship, summit partnership. Combined reach across LinkedIn 7,000+, Instagram 4,000+, an open chat of 1,800+ and the newsletter, with an average open rate above 26%. Media kit on request.</p>
-      <a href="#contact" class="btn btn-ghost">Sponsorship →</a>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ════ 7. 뉴스레터 ════ -->
-<section id="newsletter">
-  <div class="container">
-    <div class="section-head fade">
-      <p class="label">Newsletter</p>
-      <h2 class="section-title">One to three pieces a week on the entertainment industry</h2>
-    </div>
-        <div class="nl-layout fade">
-      <div class="nl-info">
-        <div class="nl-logos"><img src="images/enter-logo.png" alt="Neo Vibe Lab"></div>
-        <h3>Neo Vibe Lab on LinkedIn</h3>
-        <p class="sub" style="font-size:13px;color:var(--lime);margin-bottom:16px">3,000+ subscribers · weekly · free</p>
-        <p class="kr" style="font-size:14px;color:var(--gray);line-height:1.8;margin-bottom:24px">Cases from Korean and global entertainment, closed with one line on where else the structure holds. Written by Woojin Cha. The Korean newsletter (700+ issues, free and paid) is the deep end; this is the English edition.</p>
-        <p style="font-size:13px;color:var(--gray);line-height:1.7"><span class="mono" style="font-size:12px;color:var(--lime)">FREE</span> weekly · LinkedIn newsletter<br><span class="mono" style="font-size:12px;color:var(--white)">KO</span> full archive in Korean at maily.so</p>
+  <section class="sec" id="contact">
+    <div class="sec-h"><p class="k">Contact</p><h2>Work with us</h2><p>Talks · advisory · research · workshops · content · sponsorship. Send the project background and timeline and we reply within 3 business days.</p></div>
+    <div class="contact">
+      <div class="box ways">
+        <a href="mailto:woojin@neovibelab.com" onclick="gtag('event','contact_click',{method:'email',location:'home'})">Email · woojin@neovibelab.com</a>
+        <a href="https://linkedin.com/in/woojin-cha" target="_blank" rel="noopener">LinkedIn · /in/woojin-cha</a>
+        <a href="https://www.instagram.com/nvl.seoul/" target="_blank" rel="noopener" onclick="gtag('event','contact_click',{method:'instagram',location:'home'})">Instagram · @nvl.seoul</a>
       </div>
-      <div class="nl-form" style="justify-content:center;align-items:flex-start;gap:14px">
-        <a href="https://linkedin.com/in/woojin-cha" target="_blank" rel="noopener" class="btn btn-lime">Subscribe on LinkedIn →</a>
-        <a href="https://maily.so/draft.briefing?utm_source=nvl-landing-en" target="_blank" rel="noopener" class="btn btn-ghost">Korean archive →</a>
-        <p class="nl-form-note" style="text-align:left;margin-top:8px">An English daily edition by AI Intern 01 is being prepared.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ 8. 문의 ════ -->
-<section id="contact" class="contact-section">
-  <div class="container">
-    <div class="contact-grid">
-      <div>
-        <p class="label" style="color:var(--lime)">Contact</p>
-        <h2 class="contact-title">Work with us</h2>
-        <p class="contact-text">Talks · advisory · research · workshops · content · sponsorship. Send the project background and timeline and we reply within 3 business days.</p>
-        <div class="contact-links">
-          <a href="mailto:woojin@neovibelab.com" class="contact-link" onclick="gtag('event','contact_click',{method:'email',location:'home'})"><span>Email</span> woojin@neovibelab.com</a>
-          <a href="https://linkedin.com/in/woojin-cha" target="_blank" rel="noopener" class="contact-link"><span>LinkedIn</span> /in/woojin-cha</a>
-          <a href="https://www.instagram.com/nvl.seoul/" target="_blank" rel="noopener" class="contact-link" onclick="gtag('event','contact_click',{method:'instagram',location:'home'})"><span>Instagram</span> @nvl.seoul</a>
-        </div>
-      </div>
-      <div class="contact-right">
-        <form id="b2bForm" class="b2b-form" novalidate>
-          <div class="form-row">
-            <div class="form-field">
-              <label class="form-label" for="bf-name">Name *</label>
-              <input class="form-input" id="bf-name" name="name" type="text" required autocomplete="name">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="bf-company">Company *</label>
-              <input class="form-input" id="bf-company" name="company" type="text" required autocomplete="organization">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-field">
-              <label class="form-label" for="bf-email">Email *</label>
-              <input class="form-input" id="bf-email" name="email" type="email" required autocomplete="email">
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="bf-phone">Phone (optional)</label>
-              <input class="form-input" id="bf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+82 10-0000-0000">
-            </div>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="bf-type">Inquiry *</label>
-            <select class="form-input" id="bf-type" name="inquiry_type" required>
-              <option value="" disabled selected>Select</option>
-              <option>Lecture · Keynote</option>
-              <option>Advisory</option>
-              <option>Research</option>
-              <option>Content</option>
-              <option>Workshop · Curriculum</option>
-              <option>Sponsorship</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="bf-msg">Message *</label>
-            <textarea class="form-input" id="bf-msg" name="message" rows="5" required placeholder="Project background, timeline and budget range in a few lines."></textarea>
-          </div>
+      <div class="bf-wrap">
+        <form class="box bf" id="b2bForm" novalidate>
+          <label>Name *<input name="name" type="text" required autocomplete="name"></label>
+          <label>Company *<input name="company" type="text" required autocomplete="organization"></label>
+          <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" placeholder="+82 10-0000-0000"></label>
+          <label class="full">Inquiry *<select name="inquiry_type" required><option value="" disabled selected>Select</option><option>Lecture · Keynote</option><option>Advisory</option><option>Research</option><option>Content</option><option>Workshop · Curriculum</option><option>Sponsorship</option><option>Other</option></select></label>
+          <label class="full">Message *<textarea name="message" rows="5" required placeholder="Project background, timeline and budget range in a few lines."></textarea></label>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <button type="submit" class="btn btn-lime" id="bf-submit">Send</button>
-          <p class="form-error" id="bf-error" hidden>Sending failed. <a href="mailto:woojin@neovibelab.com" style="color:var(--lime)">woojin@neovibelab.com</a>: please email directly.</p>
-          <p class="form-note">We reply from woojin@neovibelab.com within 3 business days.</p>
+          <div class="full"><button type="submit" class="btn dark" id="bf-submit">Send</button></div>
+          <p class="bf-msg err" id="bf-error" hidden>Sending failed. Please email <a href="mailto:woojin@neovibelab.com">woojin@neovibelab.com</a> directly.</p>
+          <p class="bf-msg muted">We reply from woojin@neovibelab.com within 3 business days.</p>
         </form>
-        <div id="bf-success" class="form-success" hidden>
-          <p class="kr"><strong>Received.</strong><br>We reply from woojin@neovibelab.com within 3 business days.<br>If you don't see our reply, please check your spam folder.</p>
+        <div class="box bf-done" id="bf-success" hidden>
+          <p><strong>Received.</strong><br>We reply from woojin@neovibelab.com within 3 business days.<br>If you don't see our reply, please check your spam folder.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p>&copy; 2026 엔터문화연구소 (Neo Vibe Lab) · Seoul</p>
-    <p class="foot-links"><a href="/summit">Newtype Ent Summit 2026 rewind</a> · <a href="/library-en">Library</a> · <a href="/">한국어</a></p>
-  </div>
-</footer>
-
+  </section>
+</main>
+<div id="site-footer"></div>
 <script>
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})
-},{threshold:0.12});
-document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
-
-// B2B 문의 폼 — FormSubmit AJAX (백엔드 없는 정적 사이트용)
+// B2B 문의 폼 - FormSubmit AJAX (옛 영문 랜딩과 같은 접수처 · 같은 필드)
 const bf=document.getElementById('b2bForm');
 if(bf){
   bf.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!bf.checkValidity()){bf.reportValidity();return}
     const btn=document.getElementById('bf-submit');
-    btn.disabled=true;btn.textContent='전송 중…';
+    btn.disabled=true;btn.textContent='Sending…';
     document.getElementById('bf-error').hidden=true;
     const fd=new FormData(bf);
     fd.append('_subject','[neovibelab.com] B2B 문의 — '+fd.get('inquiry_type'));
@@ -677,27 +212,14 @@ if(bf){
       if(!r.ok||!j||String(j.success)!=='true')throw new Error('submit failed');
       bf.hidden=true;
       document.getElementById('bf-success').hidden=false;
-      gtag('event','b2b_form_submit',{inquiry_type:fd.get('inquiry_type')});
+      if(typeof gtag==='function')gtag('event','b2b_form_submit',{inquiry_type:fd.get('inquiry_type')});
     }catch(err){
-      btn.disabled=false;btn.textContent='문의 보내기';
+      btn.disabled=false;btn.textContent='Send';
       document.getElementById('bf-error').hidden=false;
     }
   });
 }
 </script>
-<a class="m-sub" href="#newsletter" onclick="gtag('event','nl_subscribe_click',{location:'sticky'})">Newsletter</a>
-<script>
-/* 모바일 하단 고정 구독 버튼 - 첫 화면 버튼이 안 보이고, 뉴스레터·문의 구역이 화면 밖일 때만.
-   스크롤 이벤트 + 위치 계산으로 판정한다(IntersectionObserver는 화면 갱신 주기에 묶여 가상 시간·숨은 창에서 늦게 돈다) */
-(function(){
-  var b=document.querySelector('.m-sub'),hero=document.querySelector('.hero-cta');
-  if(!b||!hero)return;
-  var zones=[].slice.call(document.querySelectorAll('#newsletter,#contact'));
-  function inView(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
-  function upd(){b.classList.toggle('show',!inView(hero)&&!zones.some(inView))}
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-  window.__mSubUpd=upd;
-})();
-</script>
+<script src="/site.js?page=about&lang=en&ko=/about&en=/en" defer></script>
 </body>
 </html>
