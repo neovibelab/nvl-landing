@@ -3,9 +3,9 @@ name: 최근 레터 자동 갱신
 # index.html의 RECENT-LETTERS 블록을 Maily API 최신 발행본으로 갱신.
 # 변경이 있을 때만 커밋 → push → Vercel 자동 배포.
 
+# 2026-12-06 멈춤 - 첫 화면을 바이브 레이더 홈이 받고 옛 index.html은 _archive/로 내려갔다(대표 「레이더를 랜딩으로」).
+# 연구소 소개는 nvl-vibe-radar templates/about.html이 들고 최근 레터 블록이 없다. 다시 돌리려면 대상 파일부터 정한다.
 on:
-  schedule:
-    - cron: '0 3,14 * * *'   # 12:00 / 23:00 KST (발행이 주로 오전·저녁이라 2회)
   workflow_dispatch:
 
 permissions:

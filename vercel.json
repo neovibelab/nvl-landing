@@ -4,5 +4,8 @@
   "redirects": [
     { "source": "/intern", "destination": "/lab/ai-intern", "permanent": true },
     { "source": "/ai-intern", "destination": "/lab/ai-intern", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/:path*", "destination": "https://dev-nvl-vibe-radar.vercel.app/:path*" }
   ]
 }
