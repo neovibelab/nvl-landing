@@ -36,7 +36,7 @@
      "description": "Studies the future of creativity. Starts in music and reads the wider creative industries where cultural criticism meets industry analysis.",
      "founder": {"@id": "https://www.neovibelab.com/#woojin"}, "email": "woojin@neovibelab.com", "areaServed": "KR",
      "knowsAbout": ["K-pop", "music industry", "entertainment industry", "fandom", "IP business", "entertainment technology"],
-     "sameAs": ["https://maily.so/draft.briefing", "https://linkedin.com/in/woojin-cha", "https://www.instagram.com/nvl.seoul/"]},
+     "sameAs": ["https://maily.so/draft.briefing", "https://linkedin.com/in/woojin-cha", "https://www.instagram.com/woojin.re/"]},
     {"@type": "Person", "@id": "https://www.neovibelab.com/#woojin", "name": "차우진", "alternateName": "Woojin Cha", "jobTitle": "Founder", "worksFor": {"@id": "https://www.neovibelab.com/#org"},
      "description": "Pop culture critic and entertainment industry analyst since 1999. Founder of Neo Vibe Lab, Seoul.", "sameAs": ["https://linkedin.com/in/woojin-cha", "https://www.instagram.com/woojin.re/"]},
     {"@type": "WebSite", "@id": "https://www.neovibelab.com/#site", "url": "https://www.neovibelab.com/", "name": "엔터문화연구소 (Neo Vibe Lab)", "publisher": {"@id": "https://www.neovibelab.com/#org"}, "inLanguage": "en"}
@@ -45,7 +45,7 @@
 </script>
 <!-- 영문 연구소 소개 (2026-12-06) - 옛 어두운 영문 랜딩을 연구소 소개(about.html)와 같은 칸 모양으로 옮겼다.
      머리 · 바닥 · 글꼴 · 색은 /site.css와 /site.js가 들고, 아래 <style>은 이 쪽에만 있는 것(대표 사진 · 인용 링크 · 접수 완료 상자)만 든다. -->
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=1206b">
 <style>
 .person-top { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: start; }
 .person-top img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--bg); }
@@ -169,7 +169,7 @@
       <div class="box ways">
         <a href="mailto:woojin@neovibelab.com" onclick="gtag('event','contact_click',{method:'email',location:'home'})">Email · woojin@neovibelab.com</a>
         <a href="https://linkedin.com/in/woojin-cha" target="_blank" rel="noopener">LinkedIn · /in/woojin-cha</a>
-        <a href="https://www.instagram.com/nvl.seoul/" target="_blank" rel="noopener" onclick="gtag('event','contact_click',{method:'instagram',location:'home'})">Instagram · @nvl.seoul</a>
+        <a href="https://www.instagram.com/woojin.re/" target="_blank" rel="noopener" onclick="gtag('event','contact_click',{method:'instagram',location:'home'})">Instagram · @woojin.re</a>
       </div>
       <div class="bf-wrap">
         <form class="box bf" id="b2bForm" novalidate>
@@ -220,6 +220,6 @@ if(bf){
   });
 }
 </script>
-<script src="/site.js?page=about&lang=en&ko=/about&en=/en" defer></script>
+<script src="/site.js?page=about&lang=en&ko=/about&en=/en&v=1206b" defer></script>
 </body>
 </html>

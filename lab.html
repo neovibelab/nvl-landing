@@ -25,7 +25,7 @@
 <link rel="alternate" hreflang="en" href="https://www.neovibelab.com/lab?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://www.neovibelab.com/lab">
 <!-- 2026-12-06 홈과 같은 머리 · 바닥 · 모양으로 옮겼다. 공통 모양은 /site.css, 머리와 바닥은 /site.js가 꽂는다(레이더 앱이 낸다). -->
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=1206b">
 <style>
 /* 이 페이지에만 있는 것 - 두 언어 본문 전환 · 실험 카드 · 나타나기 */
 [data-lang]{display:none}
@@ -117,7 +117,7 @@ html[data-ui="en"] [data-lang="en"]{display:block}
   try{const u=new URL(location.href);u.searchParams.set('lang',ui);history.replaceState(null,'',u)}catch(e){}
   // 사이트 머리 · 바닥 - KO 쪽도 ?lang=ko를 단다(안 달면 저장된 en이 이겨 KO 단추가 영어를 연다)
   const s=document.createElement('script'); s.defer=true;
-  s.src='/site.js?page=lab&lang='+ui+'&ko='+encodeURIComponent('/lab?lang=ko')+'&en='+encodeURIComponent('/lab?lang=en');
+  s.src='/site.js?page=lab&lang='+ui+'&ko='+encodeURIComponent('/lab?lang=ko')+'&en='+encodeURIComponent('/lab?lang=en')+'&v=1206b';
   document.body.appendChild(s);
   // 나타나기
   document.querySelectorAll('[data-lang="'+ui+'"] .fade').forEach(el=>el.classList.add('visible'));
