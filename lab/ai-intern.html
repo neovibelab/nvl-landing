@@ -21,9 +21,8 @@
 <meta name="twitter:image" content="https://www.neovibelab.com/images/brand/og-default-1200x630.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.neovibelab.com/lab/ai-intern">
-<link rel="alternate" hreflang="ko" href="https://www.neovibelab.com/lab/ai-intern?lang=ko">
-<link rel="alternate" hreflang="en" href="https://www.neovibelab.com/lab/ai-intern?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://www.neovibelab.com/lab/ai-intern">
+<!-- 2026-12-06 hreflang 셋을 걷었다 - 두 언어 본문이 한 HTML에 다 있고 ?lang=은 표시만 바꾼다. 세 주소가 같은 문서라 대체 언어 페이지가 아니다(Codex 리뷰 지적). -->
+<link rel="canonical" href="https://www.neovibelab.com/lab/ai-intern">
 <!-- 2026-12-06 홈과 같은 머리 · 바닥 · 모양으로 옮겼다. 공통 모양은 /site.css, 머리와 바닥은 /site.js가 꽂는다(레이더 앱이 낸다). -->
 <link rel="stylesheet" href="/site.css">
 <style>
@@ -233,7 +232,7 @@ html[data-ui="en"] [data-lang="en"]{display:block}
 (function(){
   const F=["IP","포맷","테크","자본","정책","교차산업","교차정체성"], S=["생산","유통","소비"];
   const FEN={"IP":"IP","포맷":"Format","테크":"Tech","자본":"Capital","정책":"Policy","교차산업":"Cross-industry","교차정체성":"Cross-identity"};
-  const W={ko:{v:"바이브",s:"시그널"},en:{v:"vibe",s:"signal"}};
+  const W={ko:{v:"주변",s:"주류"},en:{v:"fringe",s:"mainstream"}};
   document.querySelectorAll('[data-grid]').forEach(g=>{
     const l=g.dataset.grid;
     F.forEach(f=>{
