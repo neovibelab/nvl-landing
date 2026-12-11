@@ -10,6 +10,26 @@
 #   학습 금지(ai-train=no)는 Cloudflare 관리 robots.txt가 학습 봇별로 따로 붙인다.
 #   여기 Content-Signal 한 줄은 그 뜻을 우리 파일에도 남겨 두는 자리다.
 
+# 링크 미리보기 봇 (2026-12-11 대표 「썸네일이 아예 안 나온다」) - 카톡 · 링크드인 · X · 페이스북 · 슬랙 · 디스코드 · 텔레그램은
+# 공유된 주소 하나만 읽어 미리보기를 만든다. 아래 * 묶음의 Disallow: /f/ 때문에 바이브 공유 링크를 못 읽어 미리보기가 비었다.
+# 이 봇들은 자기 이름 묶음만 따르므로(* 묶음을 안 읽는다) 여기서 공유 링크 · 썸네일만 열고 나머지 데이터 표면은 그대로 닫는다.
+# 색인은 안 한다 - 공유 링크(/f/<id>)는 페이지 안 meta robots noindex가 따로 막는다.
+User-agent: kakaotalk-scrap
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Slackbot-LinkExpanding
+User-agent: Discordbot
+User-agent: TelegramBot
+Allow: /f/
+Allow: /og/
+Disallow: /api/
+Disallow: /all
+Disallow: /radar
+Disallow: /flows
+Disallow: /login
+Disallow: /welcome
+
 User-agent: *
 Content-Signal: search=yes, ai-train=no
 Allow: /
