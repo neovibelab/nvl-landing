@@ -11,6 +11,11 @@
       "source": "/ai-intern",
       "destination": "/lab/ai-intern",
       "permanent": true
+    },
+    {
+      "source": "/library-en",
+      "destination": "/frameworks-en",
+      "permanent": true
     }
   ],
   "rewrites": [
