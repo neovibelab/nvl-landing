@@ -182,7 +182,7 @@
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <div class="full"><button type="submit" class="btn dark" id="bf-submit">Send</button></div>
           <p class="bf-msg err" id="bf-error" hidden>Sending failed. Please email <a href="mailto:woojin@neovibelab.com">woojin@neovibelab.com</a> directly.</p>
-          <p class="bf-msg muted">We reply from woojin@neovibelab.com within 3 business days.</p>
+          <p class="bf-msg muted">We reply from woojin@neovibelab.com within 3 business days. We use your details only to reply and delete them 1 year after our last exchange. <a href="/en/privacy">Privacy Policy</a></p>
         </form>
         <div class="box bf-done" id="bf-success" hidden>
           <p><strong>Received.</strong><br>We reply from woojin@neovibelab.com within 3 business days.<br>If you don't see our reply, please check your spam folder.</p>
@@ -193,7 +193,7 @@
 </main>
 <div id="site-footer"></div>
 <script>
-// B2B 문의 폼 - FormSubmit AJAX (옛 영문 랜딩과 같은 접수처 · 같은 필드)
+// B2B 문의 폼 - 레이더 앱의 /api/contact가 받아 연구소 메일로 보낸다(vercel.json이 넘긴다 · 2026-12-27에 FormSubmit을 뺐다)
 const bf=document.getElementById('b2bForm');
 if(bf){
   bf.addEventListener('submit',async e=>{
@@ -203,13 +203,10 @@ if(bf){
     btn.disabled=true;btn.textContent='Sending…';
     document.getElementById('bf-error').hidden=true;
     const fd=new FormData(bf);
-    fd.append('_subject','[neovibelab.com] B2B 문의 — '+fd.get('inquiry_type'));
-    fd.append('_template','table');
-    fd.append('_captcha','false');
     try{
-      const r=await fetch('https://formsubmit.co/ajax/woojin@neovibelab.com',{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+      const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(fd),came_from:'영문 소개 페이지'})});
       const j=await r.json().catch(()=>null);
-      if(!r.ok||!j||String(j.success)!=='true')throw new Error('submit failed');
+      if(!r.ok||!j||!j.ok)throw new Error('submit failed');
       bf.hidden=true;
       document.getElementById('bf-success').hidden=false;
       if(typeof gtag==='function')gtag('event','b2b_form_submit',{inquiry_type:fd.get('inquiry_type')});
