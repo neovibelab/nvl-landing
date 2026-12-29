@@ -43,6 +43,11 @@ Disallow: /flows
 Disallow: /login
 Disallow: /welcome
 
+# 바이브 목록 셋(/ent · /ai · /fandom)과 영문판은 검색에 연다 (2026-12-30 우진님). 화면이 이 두 주소에서 목록을 받아 그려서,
+# 막으면 검색 로봇이 빈 화면을 본다. 로그인하지 않은 로봇은 손님이 보는 몇 건만 받는다. 나머지 /api/는 그대로 닫는다.
+Allow: /api/vibe
+Allow: /api/case
+
 # 모양을 만드는 파일은 막지 않는다 - 막으면 크롤러가 빈 화면으로 읽는다
 Allow: /site.css
 Allow: /site.js
